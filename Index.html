@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART RM SOLUTION - Pinjaman Wang Berlesen Sabah</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#ffb6c1',
+                            darkpink: '#ff69b4',
+                            deep: '#db2777',
+                            lightbg: '#fff5f7',
+                            cardbg: '#ffffff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            background-color: #fff5f7;
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb6c1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff69b4;
+        }
+
+        .pink-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 182, 193, 0.4);
+            box-shadow: 0 10px 30px -5px rgba(255, 105, 180, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-darkpink selection:text-white">
+
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="pink-glass border-b border-pink-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="#home" class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-darkpink to-brand-deep flex items-center justify-center text-white shadow-md">
+                                <i class="fa-solid fa-wallet text-xl"></i>
+                            </div>
+                            <span class="font-extrabold text-xl md:text-2xl text-gray-900 tracking-tight leading-tight">
+                                SMART RM<br/><span class="text-brand-deep font-semibold text-xs tracking-widest block -mt-1">SOLUTION</span>
+                            </span>
+                        </a>
+                    </div>
+                    
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-7">
+                        <a href="#home" class="text-gray-700 hover:text-brand-deep font-semibold transition">Utama</a>
+                        <a href="#about" class="text-gray-700 hover:text-brand-deep font-semibold transition">Tentang Kami</a>
+                        <a href="#menu" class="text-gray-700 hover:text-brand-deep font-semibold transition">Menu & Servis</a>
+                        <a href="#calculator" class="text-gray-700 hover:text-brand-deep font-semibold transition">Kalkulator</a>
+                        <a href="#review" class="text-gray-700 hover:text-brand-deep font-semibold transition">Ulasan</a>
+                        <a href="#contact" class="bg-gradient-to-r from-brand-darkpink to-brand-deep text-white px-6 py-2.5 rounded-full font-bold hover:shadow-lg hover:scale-105 transition duration-300 shadow-md flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-gray-700 hover:text-brand-deep focus:outline-none p-2 rounded-lg" aria-label="Menu Mobile">
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-pink-100 shadow-xl">
+                <div class="px-4 pt-3 pb-5 space-y-2">
+                    <a href="#home" class="block px-4 py-2.5 font-semibold text-gray-700 hover:bg-pink-50 hover:text-brand-deep rounded-xl">Utama</a>
+                    <a href="#about" class="block px-4 py-2.5 font-semibold text-gray-700 hover:bg-pink-50 hover:text-brand-deep rounded-xl">Tentang Kami</a>
+                    <a href="#menu" class="block px-4 py-2.5 font-semibold text-gray-700 hover:bg-pink-50 hover:text-brand-deep rounded-xl">Menu & Servis</a>
+                    <a href="#calculator" class="block px-4 py-2.5 font-semibold text-gray-700 hover:bg-pink-50 hover:text-brand-deep rounded-xl">Kalkulator</a>
+                    <a href="#review" class="block px-4 py-2.5 font-semibold text-gray-700 hover:bg-pink-50 hover:text-brand-deep rounded-xl">Ulasan</a>
+                    <a href="#contact" class="block px-4 py-3 text-center text-white font-bold bg-gradient-to-r from-brand-darkpink to-brand-deep rounded-xl shadow-md">Mohon WhatsApp (0178355364)</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-32 pb-20 md:pt-44 md:pb-32 px-4 overflow-hidden relative">
+        <div class="absolute -top-10 left-10 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse"></div>
+        <div class="absolute top-20 right-10 w-80 h-80 bg-brand-pink rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center relative z-10 gap-12">
+            <div class="md:w-1/2 text-center md:text-left">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-brand-deep font-semibold text-xs md:text-sm mb-6 shadow-sm">
+                    <i class="fa-solid fa-shield-halved"></i> Syarikat Pinjaman Wang Berlesen Sah & Dipercayai
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6 tracking-tight">
+                    Dana Kewangan Pantas & <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-darkpink to-brand-deep">Paling Mudah</span>
+                </h1>
+                <p class="text-base sm:text-lg text-gray-600 mb-8 font-normal leading-relaxed">
+                    SMART RM SOLUTION SDN BHD sedia membantu dana kewangan anda bagi Kakitangan Kerajaan, Sektor Swasta, Pencen, Penerima Perkeso dan Peruntukan Tentera dengan kelulusan cepat dan mudah dikawasan SABAH.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#contact" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-full font-bold text-base transition duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Whatsapp
+                    </a>
+                    <a href="#calculator" class="bg-white text-brand-deep border-2 border-pink-300 hover:bg-pink-50 px-8 py-3.5 rounded-full font-bold text-base transition duration-300 flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-calculator"></i> Kira Anggaran
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 w-full">
+                <div class="relative max-w-md mx-auto md:max-w-none">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Smart Financial Solution" class="w-full h-80 md:h-96 object-cover" onerror="this.src='https://placehold.co/800x600/ffb6c1/ffffff?text=Smart+RM+Solution'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-xl border border-pink-100 hidden sm:flex items-center gap-4 max-w-xs">
+                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-brand-deep text-xl font-bold flex-shrink-0">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Kelulusan Pantas</h4>
+                            <p class="text-xs text-gray-500">15min siap proses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Tentang Kami</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">SMART RM SOLUTION</h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-pink to-brand-deep mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://www.warisanteguhpinjaman.com/wp-content/uploads/elementor/thumbs/6-plt3bcp1ibaxo14pein7vbwf45yngcgpxhwpenfywg.webp" alt="Tentang SMART RM SOLUTION" class="rounded-3xl shadow-xl border-4 border-pink-50 w-full object-cover h-80 md:h-96" onerror="this.src='https://placehold.co/800x600/ffb6c1/ffffff?text=SMART+RM+SOLUTION'">
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Syarikat Pemberi Pinjaman Wang Berlesen Yang Sah & Dipercayai</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        SMART RM SOLUTION SDN BHD merupakan perkhidmatan pinjaman wang berlesen sabah yang diiktiraf oleh KPKT dan berdaftar dibawah akta pinjaman wang berlesen 1951. Kami sedia membantu kakitangan kerajaan, pekerja sektor swasta, Pencen, Penerima Perkeso serta Peruntukan Tentera untuk mendapatkan bantuan kewangan dengan proses yang mudah, selamat dan telus.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-pink-100 text-brand-deep flex items-center justify-center text-xs font-bold mt-1 flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm"><strong class="text-gray-900">Lesen Syarikat Sah:</strong> NO LESEN: KEW 100-24/2/327-0736 beroperasi mengikut akta & undang-undang sah pinjaman berlesen.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-pink-100 text-brand-deep flex items-center justify-center text-xs font-bold mt-1 flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm"><strong class="text-gray-900">Tanpa Deposit / Advance Payment:</strong> Tiada sebarang bayaran wang pendaftaran atau caj tersembunyi.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-pink-100 text-brand-deep flex items-center justify-center text-xs font-bold mt-1 flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <p class="text-gray-700 text-sm"><strong class="text-gray-900">Rahsia & Sulit:</strong> Kerahsiaan maklumat pemohon terjamin sepenuhnya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-20 bg-brand-lightbg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Menu & Servis</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">Perkhidmatan Pinjaman Kami</h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-pink to-brand-deep mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-3xl p-8 hover:-translate-y-2 transition duration-300 text-center flex flex-col justify-between border border-pink-100 shadow-sm">
+                    <div>
+                        <div class="w-16 h-16 bg-pink-100 text-brand-deep rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-sm">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Pinjaman Peribadi</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed">Penyelesaian pantas untuk keperluan peribadi, perubatan kecemasan, ubah suai rumah atau persediaan kenderaan.</p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 text-brand-deep font-bold hover:underline text-sm">
+                        Mohon Sekarang <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-3xl p-8 hover:-translate-y-2 transition duration-300 text-center flex flex-col justify-between border-2 border-brand-darkpink relative overflow-hidden shadow-md">
+                    <div class="absolute top-0 right-0 bg-brand-darkpink text-white text-[10px] font-extrabold px-4 py-1 rounded-bl-xl tracking-wider uppercase">POPULAR</div>
+                    <div>
+                        <div class="w-16 h-16 bg-pink-100 text-brand-deep rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-sm">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Pinjaman Kecemasan</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed">Kelulusan ekspres untuk situasi kewangan mendesak dan dana tunai segera pada bila-bila masa.</p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 text-brand-deep font-bold hover:underline text-sm">
+                        Mohon Sekarang <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-3xl p-8 hover:-translate-y-2 transition duration-300 text-center flex flex-col justify-between border border-pink-100 shadow-sm">
+                    <div>
+                        <div class="w-16 h-16 bg-pink-100 text-brand-deep rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-sm">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Selesaikan Hutang Luar</h3>
+                        <p class="text-gray-600 text-sm mb-6 leading-relaxed">Gabungkan akaun dan komitmen pinjaman luar anda menjadi satu komitmen yang lebih teratur.</p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 text-brand-deep font-bold hover:underline text-sm">
+                        Mohon Sekarang <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-b from-pink-50 to-white rounded-3xl p-6 sm:p-10 shadow-xl border border-pink-200">
+                <div class="text-center mb-8">
+                    <span class="text-brand-deep font-bold text-xs tracking-wider uppercase bg-pink-100 px-3 py-1 rounded-full">Kira Anggaran</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">Kalkulator</h2>
+                    <p class="text-gray-500 text-sm mt-2">Masukkan jumlah pinjaman bermula RM 1,000 hingga RM 10,000</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Calculator Inputs -->
+                    <div class="space-y-6">
+                        <div>
+                            <label for="calc-amount" class="block text-sm font-semibold text-gray-700 mb-2">Masukkan Jumlah Pinjaman (RM 1,000 - RM 10,000)</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <span class="text-brand-deep font-bold">RM</span>
+                                </div>
+                                <input type="number" id="calc-amount" class="w-full pl-14 pr-4 py-3.5 rounded-2xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-brand-darkpink bg-white text-gray-800 font-bold text-xl shadow-sm" placeholder="1000" value="1000" min="1000" max="10000" step="500">
+                            </div>
+                        </div>
+
+                        <!-- Slider range from 1000 to 10000 step 500 -->
+                        <div>
+                            <input type="range" id="calc-slider" min="1000" max="10000" step="500" value="1000" class="w-full accent-brand-darkpink cursor-pointer" oninput="syncSliderToInput(this.value)">
+                            <div class="flex justify-between text-xs text-gray-500 font-semibold mt-1">
+                                <span>RM 1,000</span>
+                                <span>RM 5,500</span>
+                                <span>RM 10,000</span>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="calculateLoan()" class="w-full bg-gradient-to-r from-brand-darkpink to-brand-deep text-white py-3.5 rounded-2xl font-bold hover:shadow-lg transition duration-300">
+                            <i class="fa-solid fa-calculator mr-2"></i> Kira Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Clean Output Display -->
+                    <div class="bg-gradient-to-br from-brand-darkpink to-brand-deep text-white rounded-3xl p-8 shadow-xl text-center flex flex-col justify-between h-full min-h-[220px]">
+                        <div class="my-auto py-4">
+                            <p class="text-xs text-pink-100 uppercase tracking-widest font-bold mb-2">Jumlah Anggaran</p>
+                            <div class="text-4xl sm:text-5xl font-black tracking-tight" id="res-amount">RM 80</div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="#contact" class="inline-block w-full bg-white text-brand-deep py-3 rounded-xl font-extrabold text-sm hover:bg-pink-50 transition shadow-md">
+                                Mohon Pinjaman Ini Sekarang
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="review" class="py-20 bg-brand-lightbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Ulasan Pelanggan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">Apa Kata Pelanggan Kami</h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-pink to-brand-deep mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-pink-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-4 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Sangat cepat dan telus. Isi borang WhatsApp terus pegawai hubungi. Tanpa perlu sebarang bayaran pendahuluan."</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-pink rounded-full flex items-center justify-center text-white font-bold text-sm">A</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Ahmad Fadzil</h4>
+                            <p class="text-xs text-gray-400">Kakitangan Kerajaan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-pink-200 flex flex-col justify-between transform md:-translate-y-2">
+                    <div>
+                        <div class="flex text-amber-400 mb-4 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Servis SMART RM SOLUTION Ranau memang mantap! Proses pantas melalui WhatsApp 0178355364. Terima kasih banyak!"</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-darkpink rounded-full flex items-center justify-center text-white font-bold text-sm">M</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Michelle Lee</h4>
+                            <p class="text-xs text-gray-400">Sektor Swasta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-pink-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 mb-4 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-6 leading-relaxed">"Syarikat pinjaman berlesen paling disyorkan di Ranau Sabah. Syarat mesra dan bantuan mesra pelanggan untuk penerima PERKESO & tentera."</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-pink-300 rounded-full flex items-center justify-center text-white font-bold text-sm">R</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Cosmas</h4>
+                            <p class="text-xs text-gray-400">Anggota Tentera</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                
+                <!-- Contact Info & Static Google Map Ranau Sabah -->
+                <div class="lg:w-5/12 space-y-6 w-full">
+                    <div>
+                        <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Hubungi Kami</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1 mb-4">Borang Permohonan WhatsApp</h2>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                            Isi maklumat permohonan anda di sebelah. Borang akan dihantar terus ke talian rasmi WhatsApp kami di <strong class="text-brand-deep font-extrabold">0178355364</strong> untuk semakan pantas.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-5 rounded-2xl bg-pink-50 border border-pink-100 shadow-sm">
+                            <div class="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-md flex-shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Talian Direct WhatsApp</h4>
+                                <a href="https://wa.me/60178355364" target="_blank" class="text-emerald-600 hover:underline font-extrabold text-lg">0178355364</a>
+                                <p class="text-xs text-gray-500">Tekan untuk terus hantar mesej</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-5 rounded-2xl bg-pink-50 border border-pink-100 shadow-sm">
+                            <div class="w-12 h-12 bg-brand-deep rounded-2xl flex items-center justify-center text-white text-xl shadow-md flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Waktu Operasi</h4>
+                                <p class="text-xs text-gray-600 font-medium">Isnin - Sabtu: 9:00 Pagi - 5:00 Petang</p>
+                                <p class="text-xs text-emerald-600 font-semibold">WhatsApp dibuka 24 jam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Static Google Map Container Ranau Sabah -->
+                    <div class="rounded-3xl overflow-hidden shadow-lg border-2 border-pink-100 bg-white p-2">
+                        <div class="flex items-center justify-between px-3 py-2 text-xs font-bold text-gray-700">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-brand-deep"></i> Lokasi Pejabat / Peta Google Map (Ranau, Sabah)</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 px-3 pb-2">
+                            Lot No 1, Bangunan Kedai Sedco Block L, Pekan Ranau, 89307 Ranau, Sabah
+                        </p>
+                        <iframe 
+                            title="Lokasi SMART RM SOLUTION Ranau Sabah"
+                            class="w-full h-64 rounded-2xl border-0" 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15872.285810243467!2d116.660142!3d5.952762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x323b362f2973cf87%3A0x12c01d1bebe7ad02!2sRanau%2C%20Sabah!5e0!3m2!1sms!2smy!4v1700000000000!5m2!1sms!2smy" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Direct WhatsApp Application Form -->
+                <div class="lg:w-7/12 w-full">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-t-8 border-t-emerald-500 border border-pink-100">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-gray-900">Borang Permohonan Direct</h3>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-6 border-b border-gray-100 pb-4">
+                            Sila lengkapkan borang di bawah untuk dihantar terus ke WhatsApp pegawai bertugas (0178355364).
+                        </p>
+                        
+                        <form id="waForm" class="space-y-5" onsubmit="event.preventDefault(); sendToWhatsApp();">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="wa-name" class="block text-xs font-bold text-gray-700 mb-1">Nama Penuh (Mengikut IC)</label>
+                                    <input type="text" id="wa-name" required class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition bg-pink-50/30" placeholder="Contoh: Ahmad bin Ali">
+                                </div>
+                                <div>
+                                    <label for="wa-ic" class="block text-xs font-bold text-gray-700 mb-1">No. Kad Pengenalan (12 Digit)</label>
+                                    <input type="text" id="wa-ic" required maxlength="14" oninput="clearICError()" class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition bg-pink-50/30" placeholder="Contoh: 920101125522">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="wa-amount" class="block text-xs font-bold text-gray-700 mb-1">Jumlah Pinjaman Dipohon (RM)</label>
+                                    <input type="number" id="wa-amount" required class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition bg-pink-50/30" placeholder="1000" value="1000" min="1000" max="10000" step="500">
+                                </div>
+                                <div>
+                                    <label for="wa-job" class="block text-xs font-bold text-gray-700 mb-1">Sektor Pekerjaan</label>
+                                    <select id="wa-job" class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition bg-white">
+                                        <option value="Kakitangan Kerajaan">Kakitangan Kerajaan</option>
+                                        <option value="Sektor Swasta">Sektor Swasta</option>
+                                        <option value="Penerima PERKESO">Penerima PERKESO</option>
+                                        <option value="Peruntukan / Anggota Tentera">Peruntukan / Anggota Tentera</option>
+                                        <option value="Pesara / Pencen">Pesara / Pencen</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Validation Error Notification Box -->
+                            <div id="form-error" class="hidden p-4 bg-red-50 border-l-4 border-red-500 text-red-700 text-xs rounded-r-xl font-medium space-y-1">
+                                <div class="flex items-center gap-2 font-bold text-sm">
+                                    <i class="fa-solid fa-circle-exclamation text-red-500"></i> Permohonan Ditolak
+                                </div>
+                                <p id="form-error-msg">Sila semak maklumat permohonan anda.</p>
+                            </div>
+
+                            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-4 rounded-xl font-extrabold transition duration-300 shadow-md flex items-center justify-center gap-2 text-base mt-4">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i> Hantar Ke WhatsApp (0178355364)
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white pt-16 pb-8 border-t-4 border-brand-darkpink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-wallet text-brand-darkpink text-2xl"></i>
+                        <span class="font-extrabold text-xl tracking-tight">SMART RM SOLUTION</span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                        Perkhidmatan pinjaman wang berlesen yang diyakini di Ranau, Sabah. Membantu memberikan solusi kewangan pantas, jujur dan mesra.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-4 border-b border-gray-800 pb-2 inline-block text-pink-200">Pautan Navigasi</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#home" class="text-gray-400 hover:text-pink-300 transition">Utama</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-pink-300 transition">Tentang Kami</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-pink-300 transition">Menu & Servis</a></li>
+                        <li><a href="#calculator" class="text-gray-400 hover:text-pink-300 transition">Kalkulator Pinjaman</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-pink-300 transition">Borang WhatsApp</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-4 border-b border-gray-800 pb-2 inline-block text-pink-200">Peringatan Keselamatan</h4>
+                    <div class="bg-gray-800/90 p-4 rounded-xl border border-pink-900/40">
+                        <p class="text-xs text-gray-300 leading-relaxed mb-2">
+                            <i class="fa-solid fa-shield-cat text-amber-400 mr-1"></i> 
+                            Pihak kami <strong>TIDAK PERNAH</strong> meminta sebarang deposit atau bayaran wang pendahuluan (upfront) sebelum pinjaman diluluskan.
+                        </p>
+                        <p class="text-xs text-emerald-400 font-bold">
+                            Talian Rasmi WhatsApp: 0178355364
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
+                &copy; <span id="year"></span> SMART RM SOLUTION. Hak Cipta Terpelihara.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        /*
+         * Calculator Logic (8% Factor)
+         * - Calculates Amount x 8% cleanly (e.g. 1000 -> 80, 2000 -> 160, 3000 -> 240, up to 10000 -> 800)
+         * - Hides formulas, interest labels, tenures, and quick selection buttons
+         */
+        const CALCULATION_FACTOR = 0.08; 
+
+        function syncSliderToInput(val) {
+            document.getElementById('calc-amount').value = val;
+            calculateLoan();
+        }
+
+        function calculateLoan() {
+            const amountInput = document.getElementById('calc-amount').value;
+            const principal = parseFloat(amountInput);
+
+            if (!amountInput || isNaN(principal) || principal <= 0) {
+                document.getElementById('res-amount').textContent = 'RM 0';
+                return;
+            }
+
+            if (principal >= 1000 && principal <= 10000) {
+                document.getElementById('calc-slider').value = principal;
+            }
+
+            // Calculation (principal x 8%) without displaying formulas or rates
+            const calculatedVal = principal * CALCULATION_FACTOR;
+            const formatRM = (num) => 'RM ' + Math.round(num).toLocaleString('en-MY');
+
+            document.getElementById('res-amount').textContent = formatRM(calculatedVal);
+        }
+
+        window.onload = function() {
+            calculateLoan();
+        };
+
+        document.getElementById('calc-amount').addEventListener('input', calculateLoan);
+
+        function validateMalaysianIC(icNumber) {
+            const cleanIC = icNumber.replace(/[-_ ]/g, '');
+
+            if (!/^\d{12}$/.test(cleanIC)) {
+                return { valid: false, reason: "No. IC mestilah mengandungi 12 digit angka (contoh: 920101125522)." };
+            }
+
+            const month = parseInt(cleanIC.substring(2, 4), 10);
+            const day = parseInt(cleanIC.substring(4, 6), 10);
+
+            if (month < 1 || month > 12) {
+                return { valid: false, reason: "Bulan lahir dalam No. IC tidak sah." };
+            }
+            if (day < 1 || day > 31) {
+                return { valid: false, reason: "Hari lahir dalam No. IC tidak sah." };
+            }
+
+            return { valid: true, cleanIC: cleanIC };
+        }
+
+        function clearICError() {
+            const icInput = document.getElementById('wa-ic');
+            const errorDiv = document.getElementById('form-error');
+            icInput.classList.remove('border-red-500', 'bg-red-50');
+            errorDiv.classList.add('hidden');
+        }
+
+        function sendToWhatsApp() {
+            const errorDiv = document.getElementById('form-error');
+            const errorMsg = document.getElementById('form-error-msg');
+            const icInput = document.getElementById('wa-ic');
+            
+            errorDiv.classList.add('hidden');
+            icInput.classList.remove('border-red-500', 'bg-red-50');
+
+            const name = document.getElementById('wa-name').value.trim();
+            const ic = icInput.value.trim();
+            const amount = document.getElementById('wa-amount').value.trim();
+            const job = document.getElementById('wa-job').value;
+
+            if (!name) {
+                errorMsg.textContent = 'Sila masukkan nama penuh anda.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const icValidation = validateMalaysianIC(ic);
+            if (!icValidation.valid) {
+                icInput.classList.add('border-red-500', 'bg-red-50');
+                errorMsg.textContent = icValidation.reason;
+                errorDiv.classList.remove('hidden');
+                icInput.focus();
+                return;
+            }
+
+            if (!amount || isNaN(amount) || amount <= 0) {
+                errorMsg.textContent = 'Sila masukkan jumlah pinjaman yang sah.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const whatsappNumber = "60178355364"; 
+
+            const message = `Hi, saya nak mohon pinjaman:\n\n` +
+                            `*Nama Penuh:* ${name}\n` +
+                            `*No. IC:* ${icValidation.cleanIC}\n` +
+                            `*Sektor Pekerjaan:* ${job}\n` +
+                            `*Jumlah Pinjaman:* RM ${amount}`;
+
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
